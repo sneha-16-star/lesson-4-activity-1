@@ -1,0 +1,23 @@
+  function myClockDisplay() {
+      var date = new Date();
+      var h = date.getHours();
+      var mins = date.getMinutes();
+      var secs = date.getSeconds();
+
+      var session = (h >= 12) ? "PM" : "AM";
+      h = (h == 0) ? 12 : (h > 12 ? h - 12 : h);
+
+      h = (h < 10) ? "0" + h : h;
+      mins = (mins < 10) ? "0" + mins : mins;
+      secs = (secs < 10) ? "0" + secs : secs;
+
+      var time = h + ":" + mins + ":" + secs + " " + session;
+
+      document.getElementById("myClockDisplay").innerText = time;
+      setTimeout(myClockDisplay, 1000);
+    }
+
+    myClockDisplay();
+  </script>
+</body>
+</html>
